@@ -24,7 +24,7 @@ The tool automatically detects whether the user enters a domain name or an IP ad
 Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/DNS-Lookup-Tool.git
+git clone https://github.com/still-spidy/DNS-Lookup-Tool.git
 ```
 
 Navigate to the project directory:
@@ -38,13 +38,13 @@ cd DNS-Lookup-Tool
 Run the script:
 
 ```bash
-python dns_lookup.py
+python main.py
 ```
 
 or
 
 ```bash
-python3 dns_lookup.py
+python3 main.py
 ```
 
 When prompted, enter either:
@@ -102,8 +102,9 @@ Domain Name : dns.google
 ```
 DNS-Lookup-Tool/
 │
-├── dns_lookup.py
+├── main.py
 └── README.md
+├──screenshots
 ```
 
 ## Disclaimer
