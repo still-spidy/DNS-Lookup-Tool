@@ -1,42 +1,38 @@
 import socket
+import ipaddress
 
-query = input("DO you want to use " \
-"1 for Forward Lookup or " \
-"2 for Reverse lookup: ").lower().strip()
-
-if query in ("1","fwd"):
+target = input("Enter target: ").strip()
+print("Fetching Details....")
+try:
+    version = ipaddress.ip_address(target).version
+    if version==4:
+        hostname_IPV4 = socket.gethostbyaddr(target)
+        print("======================== \n" 
+"DNS Lookup Result\n"
+"========================\n"
+f"IPV4  : {target}\n"
+f"Domain Name     : {hostname_IPV4[0]}\n"
+"======================== \n")
+    elif version==6:
+        hostname_IPV6 = socket.gethostbyaddr(target)
+        print("======================== \n" 
+"DNS Lookup Result\n"
+"========================\n"
+f"IPV6   : {target}\n"
+f"Domain Name     : {hostname_IPV6[0]}\n"
+"======================== \n")
+        
+except ValueError:
     try:
-        target = input("Enter domain name: ")
-        print("Fetching IP Address....")
         ip = socket.gethostbyname(target)
-        print("========================\n" \
+        print("======================== \n" 
 "DNS Lookup Result\n"
 "========================\n"
 f"Domain Name   : {target}\n"
 f"IPV4     : {ip}\n"
-"========================\n")
-    except socket.gaierror as e:
-        print(f"Error:{e}")
-
-
-elif query in ("2","rev"):
-    try:
-        ip_address = input("Enter IP Address: ")
-        print("Fetching Domain Name....")
-        hostname = socket.gethostbyaddr(ip_address)
-        print("======================== \n" 
-"DNS Lookup Result\n"
-"========================\n"
-f"IPV4   : {ip_address}\n"
-f"Domain Name     : {hostname[0]}\n"
 "======================== \n")
-    except (socket.gaierror,socket.herror) as e:
-        print("No PTR record found for this IP.")
-        
+    except socket.gaierror as e:
+        print(f"Invalid domain name.")
 
-elif query.strip()=="":
-    print("Quitting....")
-    print("Bye....")
-
-else:
-    print("Invalid choice")    
+except (socket.gaierror,socket.herror) as e:
+    print(f"No PTR record found for this IP.")
